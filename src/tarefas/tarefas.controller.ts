@@ -1,4 +1,4 @@
-import { Controller, Delete, Get, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 
 @Controller("/tarefas")
 export class TarefaController {
@@ -7,14 +7,14 @@ export class TarefaController {
     async buscar() { }
 
     @Get('/:id')
-    async buscarPeloID() { }
+    async buscarPeloID(@Param('id') id: string) { }
 
     @Post()
-    async criar() { }
+    async criar(@Body() dto: any) { }
 
     @Patch("/:id")
-    async atualizar() { }
+    async atualizar(@Param('id') id: string, @Body() dto: any) { }
 
     @Delete("/:id")
-    async deletar() { }
+    async deletar(@Param('id') id: string) { }
 }
