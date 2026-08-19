@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Patch, Post } from "@nestjs/common";
 import { CriarUsuarioDTO } from "./dtos/criar-usuario.dto";
 import { UsuarioService } from "./usuario.service";
+import { Public } from "src/auth/auth.guard";
 
 @Controller("/usuarios")
 export class UsuarioController {
@@ -10,6 +11,7 @@ export class UsuarioController {
     ) { }
 
     @Post()
+    @Public()
     async criar(@Body() dto: CriarUsuarioDTO) {
         return await this.service.criar(dto)
     }
