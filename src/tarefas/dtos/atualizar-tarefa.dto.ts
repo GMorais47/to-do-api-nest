@@ -1,17 +1,11 @@
-import { IsBoolean, IsOptional, IsString, Length } from "class-validator";
+import { IsBoolean, IsOptional } from "class-validator";
 import { CriarTarefaDTO } from "./criar-tarefa.dto";
+import { ApiPropertyOptional, PartialType } from "@nestjs/swagger";
 
-export class AtualizarTarefaDTO implements Partial<CriarTarefaDTO> {
-    @IsString({ message: "O título deve ser um texto" })
-    @Length(3, 150, { message: "O título deve ter entre 3 - 150 caracteres" })
-    @IsOptional()
-    titulo?: string | undefined;
+export class AtualizarTarefaDTO extends PartialType(CriarTarefaDTO) {
 
-    @IsString({ message: "A descrição deve ser um texto" })
-    @IsOptional()
-    descricao?: string | undefined;
-
-    @IsBoolean({message: "A finalização deve ser um boolean"})
+    @ApiPropertyOptional({ description: "Status da finalização da tarefa", type: "boolean" })
+    @IsBoolean({ message: "A finalização deve ser um boolean" })
     @IsOptional()
     finalizada?: boolean | undefined;
 }
